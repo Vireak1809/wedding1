@@ -1,0 +1,22 @@
+{
+  "files": {
+    "main.css": "./static/css/main.b937d3c6.css",
+    "main.js": "./static/js/main.183622a2.js",
+    "static/js/488.766551b3.chunk.js": "./static/js/488.766551b3.chunk.js",
+    "static/media/wedding-music.mp3": "./static/media/wedding-music.7d70f782c3a3ca71e916.mp3",
+    "static/media/intro-background.jpg": "./static/media/intro-background.5c7a23d5b6e7a3b3f0b9.jpg",
+    "static/media/bootstrap-icons.woff?": "./static/media/bootstrap-icons.1295669cd4e305c97f2c.woff",
+    "static/media/flower.png": "./static/media/flower.0edf079ac6c0c8e722c1.png",
+    "static/media/bootstrap-icons.woff2?": "./static/media/bootstrap-icons.92ea18a81d737146ff04.woff2",
+    "static/media/qr-code.png": "./static/media/qr-code.5e862010db81623248a9.png",
+    "static/media/couple.jpg": "./static/media/couple.c2a58b12af35dc11ffb3.jpg",
+    "index.html": "./index.html",
+    "main.b937d3c6.css.map": "./static/css/main.b937d3c6.css.map",
+    "main.183622a2.js.map": "./static/js/main.183622a2.js.map",
+    "488.766551b3.chunk.js.map": "./static/js/488.766551b3.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b937d3c6.css",
+    "static/js/main.183622a2.js"
+  ]
+}
