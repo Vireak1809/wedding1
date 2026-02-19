@@ -1,1 +1,524 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="./favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Web site created using create-react-app"/><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Moul&display=swap" rel="stylesheet"><link rel="apple-touch-icon" href="./logo192.png"/><link rel="manifest" href="./manifest.json"/><title>ទេព ហុងលី & ពេជ្រ ឈីម៉ា - Wedding Invitation</title><script defer="defer" src="./static/js/main.183622a2.js"></script><link href="./static/css/main.b937d3c6.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+<!-- រក្សាសិទ្ធិដោយ៖ THANN VIREAK -->
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>អាពាហ៍ពិពាហ៍ ទេព ហុងលី & ពេជ្រ ម៉ារីម៉ា</title>
+  <!-- Bootstrap CSS (mobile friendly) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts for Khmer OS fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Khmer+OS+Battambang&family=Khmer+OS+Moul&display=swap" rel="stylesheet">
+  <style>
+    /* vibe code: THANN VIREAK - Wedding Invitation with White Background */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Khmer OS Battambang', 'Battambang', cursive, sans-serif;
+      background-color: #ffffff;
+      color: #333333;
+      overflow-x: hidden;
+    }
+
+    /* hide scrollbar but keep functionality for smooth look */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f0f0f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c5a059;
+      border-radius: 10px;
+    }
+
+    /* page structure */
+    .page {
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      transition: opacity 0.8s ease;
+    }
+
+    #page1 {
+      background: url('./images/intro-background.jpg') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    #page1::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 1;
+    }
+
+    .page1-content {
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+
+    .page1-content h1 {
+      font-family: 'Khmer OS Moul', 'Moul', cursive;
+      font-size: 2.5rem;
+      color: #ffd700;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .page1-content p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      color: #ffffff;
+    }
+
+    .gold-btn {
+      background: linear-gradient(145deg, #b8860b, #ffd966);
+      border: none;
+      color: #1f1f1f;
+      font-weight: bold;
+      font-size: 1.4rem;
+      padding: 15px 40px;
+      border-radius: 50px;
+      box-shadow: 0 8px 0 #7f5f00, 0 12px 20px rgba(0,0,0,0.3);
+      transition: all 0.1s ease;
+      font-family: 'Khmer OS Battambang', 'Battambang', cursive;
+      border: 1px solid #f1c40f;
+    }
+
+    .gold-btn:active {
+      transform: translateY(8px);
+      box-shadow: 0 4px 0 #7f5f00, 0 8px 16px rgba(0,0,0,0.3);
+    }
+
+    .gold-btn i {
+      margin-right: 10px;
+    }
+
+    #page2 {
+      background: #ffffff; /* white background */
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      padding-bottom: 30px;
+    }
+
+    #page2.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* sections styling */
+    .section-card {
+      background: #fff5e6; /* light cream background */
+      border: 2px solid #b8860b;
+      border-radius: 30px 10px 30px 10px;
+      padding: 25px 18px;
+      margin: 20px 12px;
+      box-shadow: 0 10px 20px rgba(184, 134, 11, 0.2), 0 0 15px rgba(255, 215, 0, 0.3);
+      color: #4a2c1a;
+    }
+
+    .section-title {
+      font-family: 'Khmer OS Moul', 'Moul', cursive;
+      color: #b8860b;
+      border-bottom: 2px dashed #c5a059;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      text-align: center;
+      letter-spacing: 2px;
+      text-shadow: 0 1px 2px #ffcccc;
+    }
+
+    .gold-text {
+      color: #b8860b;
+      font-weight: bold;
+    }
+
+    .couple-names {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #b22222; /* red color for names */
+      line-height: 1.4;
+      font-family: 'Khmer OS Moul', 'Moul', cursive;
+    }
+
+    .detail-icon {
+      color: #b22222;
+      margin-right: 8px;
+    }
+
+    /* gallery row */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 15px 0;
+    }
+    .gallery-item {
+      background: #f0e0d0;
+      border-radius: 15px;
+      overflow: hidden;
+      aspect-ratio: 1/1.2;
+      border: 2px solid #b8860b;
+      box-shadow: 0 4px 8px rgba(184, 134, 11, 0.4);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video-placeholder {
+      background: #f0e0d0;
+      border-radius: 20px;
+      padding: 15px;
+      text-align: center;
+      border: 2px solid #b8860b;
+      margin-top: 12px;
+      color: #b22222;
+    }
+    .video-placeholder i {
+      font-size: 3rem;
+      color: #b8860b;
+    }
+
+    /* program list */
+    .program-list {
+      list-style: none;
+      padding: 0;
+    }
+    .program-list li {
+      display: flex;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px dotted #b8860b;
+      font-size: 1.1rem;
+    }
+    .program-list li strong {
+      color: #b22222;
+      min-width: 70px;
+      font-size: 1.2rem;
+    }
+
+    /* map button */
+    .map-frame {
+      width: 100%;
+      height: 200px;
+      background: #f0e0d0;
+      border-radius: 25px;
+      border: 2px solid #b8860b;
+      margin: 15px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border-radius: 23px;
+    }
+    .map-btn {
+      background: #b22222;
+      color: white;
+      border: 2px solid #ffd700;
+      padding: 12px 25px;
+      border-radius: 40px;
+      width: fit-content;
+      margin: 10px auto;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+    
+    .map-btn:hover {
+      background: #8b1a1a;
+      transform: scale(1.05);
+    }
+
+    /* QR & gift section */
+    .qr-box {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 25px;
+      display: inline-block;
+      margin: 10px auto;
+      border: 3px solid #b8860b;
+    }
+    .qr-box img {
+      width: 150px;
+      height: 150px;
+      filter: drop-shadow(0 0 8px #b8860b);
+    }
+    .message-input {
+      background: #fff5e6;
+      border: 2px solid #b8860b;
+      border-radius: 40px;
+      padding: 15px 20px;
+      width: 100%;
+      color: #4a2c1a;
+      margin: 10px 0;
+      font-family: 'Khmer OS Battambang', 'Battambang', cursive;
+    }
+    .message-input::placeholder {
+      color: #b8860b;
+      opacity: 0.7;
+    }
+    .send-btn {
+      background: #b8860b;
+      border: none;
+      color: white;
+      font-weight: bold;
+      padding: 12px 30px;
+      border-radius: 40px;
+      width: 100%;
+      font-size: 1.2rem;
+      font-family: 'Khmer OS Battambang', 'Battambang', cursive;
+      transition: all 0.3s ease;
+    }
+    
+    .send-btn:hover {
+      background: #9e7008;
+    }
+
+    .footer-note {
+      background: #fff5e6;
+      padding: 25px 5px;
+      margin-top: 30px;
+      border-top: 3px solid #b8860b;
+      color: #b22222;
+      text-align: center;
+      font-size: 1.2rem;
+    }
+
+    /* audio player hidden */
+    #wedding-audio {
+      display: none;
+    }
+
+    /* bootstrap additions */
+    .container-custom {
+      max-width: 480px; /* phone width */
+      margin: 0 auto;
+    }
+
+    /* decoration */
+    .gold-border-bottom {
+      border-bottom: 3px solid #b8860b;
+      width: 80px;
+      margin: 10px auto;
+    }
+    
+    /* ensure Khmer text displays properly */
+    .khmer-text {
+      font-family: 'Khmer OS Battambang', 'Battambang', cursive;
+    }
+    
+    .khmer-title {
+      font-family: 'Khmer OS Moul', 'Moul', cursive;
+    }
+    
+    /* red text style */
+    .red-text {
+      color: #b22222;
+    }
+    
+    /* page2 background image section */
+    .hero-section {
+      background: url('./images/couple2.jpg') no-repeat center center/cover;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 20px;
+      border-radius: 0 0 50px 50px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.3);
+      border-radius: 0 0 50px 50px;
+      z-index: 1;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+    
+    .hero-content h2 {
+      font-family: 'Khmer OS Moul', 'Moul', cursive;
+      font-size: 2rem;
+      color: #ffd700;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #ffffff;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+  <!-- Audio element (hidden) will play after page2 opens -->
+  <audio id="wedding-audio" loop>
+    <source src="./audios/wedding-music.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <!-- PAGE 1: WELCOME -->
+  <div id="page1" class="page">
+    <div class="page1-content container-custom">
+      <h1 class="khmer-title">សិរីសួស្ដីអាពាហ៍ពិពាហ៍</h1>
+      <p class="khmer-text">ទេព ហុងលី & ពេជ្រ ម៉ារីម៉ា</p>
+      <button class="gold-btn" id="openWeddingBtn">
+        <i class="fas fa-envelope-open-text"></i> បើកអញ្ជើញ
+      </button>
+    </div>
+  </div>
+
+  <!-- PAGE 2: DETAILS with White Background -->
+  <div id="page2" class="page container-custom">
+    <!-- Hero Section with Background Image -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <h2 class="khmer-title">សូមស្វាគមន៍</h2>
+        <p class="khmer-text">ដល់ថ្ងៃដ៏វិសេសរបស់យើងខ្ញុំ</p>
+        <i class="fas fa-heart" style="color: #ffd700; font-size: 2rem;"></i>
+      </div>
+    </div>
+  
+    <!-- Section 1: សិរីសួស្តីអាពាហ៌ពិពាហ៍ -->
+    <div class="section-card">
+      <div class="section-title khmer-title"> សិរីសួស្ដីអាពាហ៌ពិពាហ៍</div>
+      <div class="text-center couple-names khmer-title">ទេព ហុងលី <span class="red-text">&</span> ពេជ្រ ម៉ារីម៉ា</div>
+      <div class="gold-border-bottom mx-auto"></div>
+      <p class="mt-3 khmer-text"><i class="fas fa-calendar-alt detail-icon"></i> ថ្ងៃទី ៧ ខែ មិនា ឆ្នាំ ២០២៦</p>
+      <p class="khmer-text"><i class="fas fa-clock detail-icon"></i> វេលាម៉ោង ៥ រសៀល</p>
+      <p class="khmer-text"><i class="fas fa-map-marker-alt detail-icon"></i> ភូមិ ដង្គត់ ឃុំស្ដៅ ស្រុករតនមណ្ឌល ខេត្តបាត់ដំបង</p>
+    </div>
+
+    <!-- Section 2: អនុស្សាវរីយ៍ : វីដេអូ , រូបភាព៣សន្លឹក -->
+    <div class="section-card">
+      <div class="section-title khmer-title">អនុស្សាវរីយ៍</div>
+      <div class="video-placeholder">
+        <i class="fas fa-play-circle"></i>
+        <p class="mt-2 khmer-text">វីដេអូ មង្គលការ</p>
+        <small class="khmer-text">(ចុចសាកមើល)</small>
+      </div>
+      <div class="gallery-grid mt-3">
+        <div class="gallery-item"><img src="./images/couple1.jpg" alt="prewed1"></div>
+        <div class="gallery-item"><img src="./images/couple2.jpg" alt="prewed2"></div>
+        <div class="gallery-item"><img src="./images/couple4.jpg" alt="prewed3"></div>
+      </div>
+    </div>
+
+    <!-- Section 3: កម្មវិធី  -->
+    <div class="section-card">
+      <div class="section-title khmer-title">កម្មវិធី</div>
+      <ul class="program-list khmer-text">
+        <li><strong>៧:៣០</strong> ពិធីហែជំនូន</li>
+        <li><strong>៩:០០</strong> ពិធីសែនព្រេន</li>
+        <li><strong>១០:០០</strong> សំពះផ្ទឹម</li>
+        <li><strong>១១:០០</strong> ញ៉ាំអាហារជុំគ្រួសារ</li>
+        <li><strong>១៧:០០</strong> អញ្ជើញភ្ញៀវកិត្តិយសពិសារភោជនីយអាហារ</li>
+      </ul>
+    </div>
+
+    <!-- Section 4: ទីតាំង ជាមួយ frame និង button map -->
+    <div class="section-card">
+      <div class="section-title khmer-title">ទីតាំង</div>
+      <div class="map-frame">
+        <!-- using a real google map embed for battambang province approximate -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3909.013098666323!2d103.2017263146553!3d13.102417490781173!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3105f8b2f7f6c2b5%3A0x9e6db8e22c4b7b4!2sBattambang%2C%20Cambodia!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+      <a href="https://maps.app.goo.gl/yourlink" target="_blank" class="btn map-btn khmer-text d-block text-center">
+        <i class="fas fa-location-arrow"></i> បើកផែនទី
+      </a>
+    </div>
+
+    <!-- Section 5: អំណោយ និងសារជូន : QR និង សារ -->
+    <div class="section-card">
+      <div class="section-title khmer-title">អំណោយ & សារជូន</div>
+      <div class="text-center">
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=ABA%20KH%200010%20-%20HONG%20LY" alt="QR Code បង់លុយ">
+        </div>
+        <p class="gold-text mt-2 khmer-text">ស្កេន QR ដើម្បីផ្ញើអំណោយ</p>
+      </div>
+      <textarea class="message-input khmer-text" rows="2" placeholder="សរសេរសារជូនពរ... (ឧ. សូមឱ្យបានសុខ ចម្រើន)"></textarea>
+      <button class="send-btn khmer-text"><i class="fas fa-paper-plane"></i> ផ្ញើសារ</button>
+    </div>
+
+    <!-- Section 6: សេចក្តីថ្លែងអំណរគុណ -->
+    <div class="section-card">
+      <div class="section-title khmer-title">សេចក្តីថ្លែងអំណរគុណ</div>
+      <p class="fst-italic text-center khmer-text" style="font-size:1.2rem;">សូមអរគុណដែលបានចែករំលែកអំណរជាមួយគ្រួសារយើងខ្ញុំ ទាំងពីរ។ សូមអញ្ជើញមកទទួលទានភោជនាហារថ្ងៃនោះដោយក្តីរីករាយ!</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-note khmer-text">
+      <i class="fas fa-heart" style="color:#b22222;"></i> ទេព ហុងលី & ពេជ្រ ម៉ារីម៉ា <i class="fas fa-heart" style="color:#b22222;"></i><br>
+      <span style="font-size:0.9rem; color: #b8860b;">ថ្ងៃទី ៧ មិនា ២០២៦</span>
+    </div>
+  </div>
+
+  <!-- bootstrap JS + Popper (optional for some interactions) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- vibe code: THANN VIREAK -->
+  <script>
+    (function() {
+      const page1 = document.getElementById('page1');
+      const page2 = document.getElementById('page2');
+      const openBtn = document.getElementById('openWeddingBtn');
+      const audio = document.getElementById('wedding-audio');
+
+      // play audio and navigate to page2 with background image full shown then page2 appears.
+      openBtn.addEventListener('click', function() {
+        // Play audio (must be triggered by user gesture)
+        audio.play().catch(e => console.log('Audio play failed:', e));
+
+        // hide page1 gently and show page2
+        page1.style.opacity = '0';
+        // after short delay set page1 display none and page2 visible
+        setTimeout(() => {
+          page1.style.display = 'none';
+          page2.classList.add('show');
+        }, 700); // match css transition
+      });
+
+      // for gallery images error handling (replace with placeholder if any)
+      const images = document.querySelectorAll('.gallery-item img');
+      images.forEach(img => {
+        img.onerror = function() {
+          this.src = 'https://via.placeholder.com/300x400/332211/bf8f4f?text=រូបភាព';
+        };
+      });
+    })();
+  </script>
+</body>
+</html>
